@@ -42,7 +42,6 @@ final class UseSmileIDSentryCrashReportingHandler: NSObject, UseSmileIDCrashRepo
       return
     }
 
-    UseSmileIDCrashReporting.resetThrottleState()
     hubLock.lock()
     environmentIsSandbox = useSandbox
     hubLock.unlock()
@@ -64,14 +63,21 @@ final class UseSmileIDSentryCrashReportingHandler: NSObject, UseSmileIDCrashRepo
         let isSandbox = self.environmentIsSandbox
         self.hubLock.unlock()
         guard !isSandbox else { return nil }
-        let isSmileIDOrigin = self.isCausedBySmileID(event)
-        let fingerprint = self.fingerprint(for: event)
-        guard UseSmileIDCrashReporting.shouldReport(
-          isSmileIDOrigin: isSmileIDOrigin,
-          fingerprint: fingerprint,
-          now: Date()
-        ) else { return nil }
+        let keys = UseSmileIDCrashReporting.limitKeys(
+          chain: (event.exceptions ?? []).map {
+            .init(type: $0.type, value: $0.value, code: $0.mechanism?.meta?.error?.code)
+          },
+          message: event.message?.formatted
+        )
+        let admission = UseSmileIDCrashReporting.admit(
+          isSmileIDOrigin: self.isCausedBySmileID(event),
+          fingerprint: keys.fingerprint,
+          type: keys.type,
+          now: UseSmileIDCrashReporting.monotonicNow()
+        )
+        guard admission != .drop else { return nil }
         self.redactPII(event)
+        event.tags = UseSmileIDCrashReporting.tags(event.tags, after: admission)
         return event
       #endif
     }
@@ -98,7 +104,6 @@ final class UseSmileIDSentryCrashReportingHandler: NSObject, UseSmileIDCrashRepo
     hub = nil
     environmentIsSandbox = false
     hubLock.unlock()
-    UseSmileIDCrashReporting.resetThrottleState()
     previous?.close()
   }
 
@@ -175,14 +180,6 @@ final class UseSmileIDSentryCrashReportingHandler: NSObject, UseSmileIDCrashRepo
       }
     }
     return false
-  }
-
-  private func fingerprint(for event: Event) -> String {
-    if let exception = event.exceptions?.first {
-      // Stable placeholders so distinct nil-metadata events don't share one throttle bucket.
-      return "\(exception.type ?? "unknown")|\(exception.value ?? "")"
-    }
-    return event.message?.formatted ?? ""
   }
 
   private func redactPII(_ event: Event) {
