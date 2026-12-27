@@ -53,23 +53,23 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "UseSmileID",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261220151814.50641538985/UseSmileID.xcframework.zip",
-            checksum: "505b4462c8fc7c2ee8dad9c30d5228b98182aedae8f9a25c45eb21f5ad3935b1"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261227151616.52127406025/UseSmileID.xcframework.zip",
+            checksum: "370a74c1957b5c68cfc6a6562d10028d1b54b5723659c40f5ead14cb83feade7"
         ),
         .binaryTarget(
             name: "UseSmileIDBridge",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261220151814.50641538985/UseSmileIDBridge.xcframework.zip",
-            checksum: "cc454d879400a5bd143fc0742bcd205a40f64ba7ffe0d8c54de736fed21532a2"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261227151616.52127406025/UseSmileIDBridge.xcframework.zip",
+            checksum: "7acd3257512b6f75abd5e356ec39434f5afde67786d1add4316ae37c271cdbce"
         ),
         .binaryTarget(
             name: "UseSmileIDVisionFace",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261220151814.50641538985/UseSmileIDVisionFace.xcframework.zip",
-            checksum: "865f539f13d9132e898c11a917df4865f3fc4fd29b64b7c0ce9159477f2050bb"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261227151616.52127406025/UseSmileIDVisionFace.xcframework.zip",
+            checksum: "ee24743ac06356bae0a24563ecae0794043c5e8475303c8f04d9829728cebe20"
         ),
         .binaryTarget(
             name: "UseSmileIDVisionDocument",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261220151814.50641538985/UseSmileIDVisionDocument.xcframework.zip",
-            checksum: "f3483b3fc23e0d97261414b99ee7d1e8d425b432c39e7b52d45ce3da2d3be63e"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261227151616.52127406025/UseSmileIDVisionDocument.xcframework.zip",
+            checksum: "8babb5d31614bf98a10bde1588e204aedfc4642e8cbfd86106efd7fa19a28690"
         ),
         // Carries the real package dependencies — binary targets can't declare dependencies themselves.
         .target(
