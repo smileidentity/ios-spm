@@ -9,19 +9,19 @@ let package = Package(
     products: [
         .library(
             name: "UseSmileID",
-            targets: ["UseSmileID", "UseSmileIDBridge", "UseSmileIDLottieSupport", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport", "UseSmileIDNjiaSupport"]
+            targets: ["UseSmileID", "UseSmileIDBridge", "UseSmileIDLottieSupport", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport", "UseSmileIDNjiaSupport", "CustosFFI"]
         ),
         .library(
             name: "UseSmileIDBridge",
-            targets: ["UseSmileIDBridge", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport"]
+            targets: ["UseSmileIDBridge", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport", "CustosFFI"]
         ),
         .library(
             name: "UseSmileIDVisionFace",
-            targets: ["UseSmileIDVisionFace", "UseSmileIDBridge", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport"]
+            targets: ["UseSmileIDVisionFace", "UseSmileIDBridge", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport", "CustosFFI"]
         ),
         .library(
             name: "UseSmileIDVisionDocument",
-            targets: ["UseSmileIDVisionDocument", "UseSmileIDBridge", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport"]
+            targets: ["UseSmileIDVisionDocument", "UseSmileIDBridge", "UseSmileIDSentrySupport", "UseSmileIDKameraSupport", "CustosFFI"]
         ),
         // The test doubles a partner links into their app (docs/Testing-Your-Integration.md in ios-v12).
         // A test starts only under DEBUG, so a launch argument can't turn a Release build into a test run.
@@ -52,24 +52,29 @@ let package = Package(
     ],
     targets: [
         .binaryTarget(
+            name: "CustosFFI",
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231024051.52886466418/CustosFFI.xcframework.zip",
+            checksum: "5c27e056fcb15ca06cbfde86c434ae924e17ac240f00f8aa7bd070949412eb25"
+        ),
+        .binaryTarget(
             name: "UseSmileID",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231012901.52877078797/UseSmileID.xcframework.zip",
-            checksum: "58c7acfbb3845159e7bd007ebc082f4550b12b687826375155cbbc2f6efb2777"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231024051.52886466418/UseSmileID.xcframework.zip",
+            checksum: "0adf48b483895727df181ae8cf81d2009b75e260ad034681586394cf3d732551"
         ),
         .binaryTarget(
             name: "UseSmileIDBridge",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231012901.52877078797/UseSmileIDBridge.xcframework.zip",
-            checksum: "b3f35619dce2159e116e417f674964b208052db73c216f9c8dfd21de5679d8f7"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231024051.52886466418/UseSmileIDBridge.xcframework.zip",
+            checksum: "264da970c5d8c94d3c1e4debd0767e9aacb914206e29ccdf20c09a14a3b88a92"
         ),
         .binaryTarget(
             name: "UseSmileIDVisionFace",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231012901.52877078797/UseSmileIDVisionFace.xcframework.zip",
-            checksum: "064e7ccaa032f0de7a7596626d71e23b3eefe963bce1b7d144211ef4eba770f6"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231024051.52886466418/UseSmileIDVisionFace.xcframework.zip",
+            checksum: "132d8fb1b10bc552c9665430e381a54da5cc30624dde9bba4b8999b547994ed6"
         ),
         .binaryTarget(
             name: "UseSmileIDVisionDocument",
-            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231012901.52877078797/UseSmileIDVisionDocument.xcframework.zip",
-            checksum: "1927a4202cde341513b01c5a991f9726d3c37536fce11566bc2713f2238c1d5b"
+            url: "https://github.com/smileidentity/ios-spm/releases/download/v12.4.1-SNAPSHOT.20261231024051.52886466418/UseSmileIDVisionDocument.xcframework.zip",
+            checksum: "ccddc0da370de2598e5a4f79dbf932893008c1ae7bcc06bbf09bd7050ef87973"
         ),
         // Carries the real package dependencies — binary targets can't declare dependencies themselves.
         .target(
