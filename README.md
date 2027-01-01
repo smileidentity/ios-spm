@@ -11,7 +11,7 @@ your SwiftUI app.
 ## Install
 
 ```swift
-.package(url: "https://github.com/smileidentity/ios-spm", from: "12.2.0")
+.package(url: "https://github.com/smileidentity/ios-spm", from: "12.4.1")
 ```
 
 | Product | For |
